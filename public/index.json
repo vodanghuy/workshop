@@ -1,0 +1,85 @@
+[
+{
+	"uri": "/2-preparation/1-create-ec2-instances/",
+	"title": "Create EC2 Instances",
+	"tags": [],
+	"description": "",
+	"content": "Overview\nIn this lab, we will create 2 EC2 Instances located in 2 different Availability Zones. Create EC2 Instance Access EC2 Dashboard Find and select the EC2 service in AWS Management Console Launch a new Instance Select Instances from the left menu Click Launch instances Name the Instance In Name and tags, enter WebServer01 Choose an Amazon Machine Image (AMI) Select Quick Start Select Amazon Linux 2 Choose the appropriate AMI version Configure Instance and Key Pair Choose an appropriate Instance Type. In Key pair name - required, select Proceed without a key pair Configure Network Settings VPC: select default Subnet: choose the subnet with Availability Zones: ap-southeast-1a Auto-assign public IP: Select Enable Security Group: create a security group nlb-sg (allow HTTP and SSH) Configure Advanced details In User data - optional, enter the content as shown in the following image: Click Launch instance Confirm successful creation Create the second Instance Go back to Instances Click Launch instances Configure the Instance Name: Enter WebServer02 Select Amazon Linux 2 AMI Choose the appropriate configuration Configure Instance and Key Pair Choose an appropriate Instance Type. In Key pair name - required, select Proceed without a key pair Configure Network Settings VPC: select default Subnet: choose the subnet with Availability Zones: ap-southeast-1b Auto-assign public IP: Select Enable Security Group: select the previously created nlb-sg Configure Advanced details In User data - optional, enter the content as shown in the following image: Click Launch instance Check the status of the 2 created instances Wait about 5 minutes until Status check shows 2/2 checks passed "
+},
+{
+	"uri": "/1-introdution/",
+	"title": "Introduction",
+	"tags": [],
+	"description": "",
+	"content": "Overview In this lab, you will deploy and configure a Network Load Balancer (NLB) with advanced settings to optimize system performance, availability, and security. The advanced features will include:\nCross-Zone Load Balancing: evenly distribute traffic across Availability Zones. SSL Termination: handle traffic encryption/decryption at the load balancer level. Health Check Tuning: fine-tune backend health check parameters. Monitoring with CloudWatch: monitor performance and detect issues early. This lab will help you both understand the operating principles of NLB and grasp the basic yet important configuration steps before moving on to more advanced settings. AWS Network Load Balancer (NLB) AWS Network Load Balancer is a load balancing service that operates at the Transport layer (Layer 4) of the OSI model, designed to handle millions of requests per second with ultra-low latency. The main function of NLB is to distribute TCP, UDP, and TLS traffic to multiple targets such as EC2 instances, IP addresses, or Application Load Balancers.\nYou need to have basic AWS knowledge and have deployed NLB at a basic level before performing this lab.\nCross-Zone Load Balancing Cross-Zone Load Balancing allows the NLB to distribute traffic to all targets in all Availability Zones, instead of only sending traffic to targets in the same AZ. This helps prevent overload in a single AZ, maximizes backend resource utilization, and reduces downtime risks when an AZ experiences degraded performance.\nSSL Termination SSL Termination helps reduce backend load by processing TLS encryption and decryption at the load balancer.\nYou can:\nUse certificates from AWS Certificate Manager (ACM). Automatically renew certificates. Support multiple domains (SNI – Server Name Indication). Health Check Tuning By default, health checks may respond slowly or may not be suitable for your application. Therefore, you should adjust the check interval (Interval) and healthy/unhealthy thresholds (Healthy/Unhealthy Threshold), choose the correct health check port and path, and at the same time reduce failover time when a target fails.\nMonitoring with CloudWatch Monitoring the NLB helps you:\nTrack connection counts, latency, and target health status. Detect issues early and automatically trigger alerts. Analyze trends to optimize configuration. Main Contents Introduction Preparation Steps Deploy Cross-Zone Load Balancing Configure SSL Termination with ACM Tune Health Check Monitor NLB with CloudWatch Clean Up Resources "
+},
+{
+	"uri": "/",
+	"title": "Introduction",
+	"tags": [],
+	"description": "",
+	"content": "Overview In this lab, you will deploy and configure a Network Load Balancer (NLB) with advanced settings to optimize system performance, availability, and security. The advanced features will include:\nCross-Zone Load Balancing: evenly distribute traffic across Availability Zones. SSL Termination: handle traffic encryption/decryption at the load balancer level. Health Check Tuning: fine-tune backend health check parameters. Monitoring with CloudWatch: monitor performance and detect issues early. This lab will help you both understand the operating principles of NLB and grasp the basic yet important configuration steps before moving on to more advanced settings. AWS Network Load Balancer (NLB) AWS Network Load Balancer is a load balancing service that operates at the Transport layer (Layer 4) of the OSI model, designed to handle millions of requests per second with ultra-low latency. The main function of NLB is to distribute TCP, UDP, and TLS traffic to multiple targets such as EC2 instances, IP addresses, or Application Load Balancers.\nYou need to have basic AWS knowledge and have deployed NLB at a basic level before performing this lab.\nCross-Zone Load Balancing Cross-Zone Load Balancing allows the NLB to distribute traffic to all targets in all Availability Zones, instead of only sending traffic to targets in the same AZ. This helps prevent overload in a single AZ, maximizes backend resource utilization, and reduces downtime risks when an AZ experiences degraded performance.\nSSL Termination SSL Termination helps reduce backend load by processing TLS encryption and decryption at the load balancer.\nYou can:\nUse certificates from AWS Certificate Manager (ACM). Automatically renew certificates. Support multiple domains (SNI – Server Name Indication). Health Check Tuning By default, health checks may respond slowly or may not be suitable for your application. Therefore, you should adjust the check interval (Interval) and healthy/unhealthy thresholds (Healthy/Unhealthy Threshold), choose the correct health check port and path, and at the same time reduce failover time when a target fails.\nMonitoring with CloudWatch Monitoring the NLB helps you:\nTrack connection counts, latency, and target health status. Detect issues early and automatically trigger alerts. Analyze trends to optimize configuration. Main Contents Introduction Preparation Steps Deploy Cross-Zone Load Balancing Configure SSL Termination with ACM Tune Health Check Monitor NLB with CloudWatch Clean Up Resources "
+},
+{
+	"uri": "/2-preparation/2-create-nlb/",
+	"title": "Create Network Load Balancer",
+	"tags": [],
+	"description": "",
+	"content": "Create Network Load Balancer Access the EC2 Dashboard Select Load Balancers Select Create Load Balancer In Compare and select load balancer type, choose Create under Network Load Balancer Configure Network Load Balancer Basic Configuration Load balancer name: MyNLB Scheme: Internet-facing Address type: IPv4 Network mapping Availability Zones: select all AZs with EC2 Security groups Select create a new security group Security group name: load-balancer-sg Description: Allow HTTP into NLB VPC: default Inbound rule: allow HTTP (port 80) from anywhere Outbound rule: leave as default Create Target Group and attach EC2 In Listener and Routing, select Create target group Target type: Instances Target group name: tg-nlb Protocol: HTTP Port: 80 Health check: default Select Next In the Create target group window, select both created Instances, then select Include as pending below Select Create target group Target group creation successful notification Go back to the original window, select the created Target group Select Create load balancer Verification After successfully creating the NLB, copy the DNS Name and access it via a browser Check load balancing Access the NLB DNS multiple times (refresh continuously) Observe the \u0026ldquo;Hello World\u0026rdquo; content switching between EC2 Instances → confirming the Load Balancer is working. "
+},
+{
+	"uri": "/2-preparation/",
+	"title": "Preparation Steps",
+	"tags": [],
+	"description": "",
+	"content": "To perform this lab, we first need to create the basic resources required for it, including:\nEC2 Instances Network Load Balancer Quick links to detailed instruction sections Create EC2 Instances Create NLB "
+},
+{
+	"uri": "/3-cross-zone-load-balancing/",
+	"title": "Deploy Cross-Zone Load Balancing",
+	"tags": [],
+	"description": "",
+	"content": "Concept Cross-Zone Load Balancing allows the NLB to send traffic to all targets in all Availability Zones (AZs), instead of only sending to targets in the same AZ as the client. This is especially useful when the number of targets in each AZ is uneven.\nBenefits Evenly distributes traffic → optimizes resource usage. Reduces the risk of overloading a single AZ. Improves service availability. Implementation Steps Go to AWS Management Console → EC2 → Load Balancers. Select your NLB → Edit load balancer attributes. Enable the Cross-Zone Load Balancing option. Save the configuration. If Cross-Zone Load Balancing is enabled, inter-AZ data transfer costs will apply.\n"
+},
+{
+	"uri": "/4-ssl-termination/",
+	"title": "Configure SSL Termination with ACM",
+	"tags": [],
+	"description": "",
+	"content": "Concept SSL Termination is the process of decrypting TLS/SSL traffic at the NLB instead of the backend server. This reduces load on the backend and enables centralized certificate management via AWS Certificate Manager (ACM).\nBenefits Reduces CPU usage on backend servers. Simplifies certificate management and renewal. Supports multiple domains (SNI). Implementation Steps Open AWS Certificate Manager. Select Request a certificate → enter your domain (e.g., example.com), validate via DNS or Email. Once the certificate is issued, go to your NLB → Listeners → Add listener (Protocol: TLS). Select the certificate issued from ACM. Save the configuration and test the HTTPS connection. "
+},
+{
+	"uri": "/5-health-check/",
+	"title": "Tune Health Check",
+	"tags": [],
+	"description": "",
+	"content": "Concept Health Check determines the status of a target. If a target fails the health check, the NLB will automatically stop sending traffic to that target.\nBenefits Reduces downtime when a target encounters issues. Shortens traffic redirection time. Ensures requests are only sent to healthy servers. Implementation Steps Go to Target Groups → select your target group. Select the Health checks tab → Edit. Configure: Protocol: HTTP or TCP. Path: /health (if using HTTP). Interval: 10 seconds (or lower for real-time applications). Healthy threshold: 2. Unhealthy threshold: 2. Save the configuration and check the target status. Setting the Interval too low can consume more resources; only use it for fast failover scenarios.\n"
+},
+{
+	"uri": "/6-cloud-watch/",
+	"title": "Monitor NLB with CloudWatch",
+	"tags": [],
+	"description": "",
+	"content": "Concept Amazon CloudWatch provides metrics and logs to monitor the performance of an NLB.\nKey Metrics ActiveFlowCount: Current number of active connections. NewFlowCount: Number of new connections. HealthyHostCount: Number of healthy targets. UnHealthyHostCount: Number of unhealthy targets. Steps Go to CloudWatch → Metrics → NetworkELB. Select the metrics you want to monitor. Create an Alarm to send alerts via Email/SNS when: UnHealthyHostCount \u0026gt; 0 ActiveFlowCount exceeds the threshold. Alarm created successfully. Combine CloudWatch Alarms with AWS SNS to receive incident notifications via Email/SMS.\n"
+},
+{
+	"uri": "/7-clean-resource/",
+	"title": "Clean Up Resources",
+	"tags": [],
+	"description": "",
+	"content": "Clean Up Resources Note: To avoid incurring unexpected charges, we need to delete all resources created during the lab in the correct order. Following the proper sequence helps prevent dependency errors between resources.\nTerminate EC2 Instances Go to the Amazon EC2 console. In the left navigation pane, choose Instances. Select all EC2 Instances related to the lab. Choose Instance state. Select Terminate instance. Confirm the termination. Delete Load Balancer and Target Group Go to the Amazon EC2 console. In the left navigation pane, choose Load Balancers. Select all Load Balancers related to the lab. Choose Action. Select Delete load balancer. Confirm deletion of the Network Load Balancer. Go to the Amazon EC2 console. In the left navigation pane, choose Target Groups. Select all Target Groups related to the lab. Choose Action. Select Delete. Confirm deletion of the Target Group. Delete Alarms Go to the Amazon CloudWatch console. In the left navigation pane, choose All alarms. Select all alarms related to the lab. Choose Action. Select Delete. Confirm. "
+},
+{
+	"uri": "/categories/",
+	"title": "Categories",
+	"tags": [],
+	"description": "",
+	"content": ""
+},
+{
+	"uri": "/tags/",
+	"title": "Tags",
+	"tags": [],
+	"description": "",
+	"content": ""
+}]
